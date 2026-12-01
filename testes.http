@@ -1,7 +1,11 @@
-POST http://localhost:8080/feedback
+POST http://localhost:8080/triagem
 Content-Type: application/json
 
 {
-  "cliente": "Guilherme",
-  "comentario": ""
+  "solicitante": "Guilherme",
+  "descricaoProblema": "Problema no servidor H2"
 }
+
+###
+GET http://localhost:8080/triagem/historico
+###
