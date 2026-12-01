@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController // Etiqueta 1: Avisa ao Spring que esta classe atende pedidos da Web
 public class AssistenteController {
 
@@ -40,6 +42,11 @@ public class AssistenteController {
                 .user(mensagem)
                 .call()
                 .content();
+    }
+
+    @GetMapping("/feedback/historico")
+    public List<FeedbackRegistro> listarHistorico() {
+        return feedbackService.listarHistorico();
     }
         // Novo guichê: apenas repassa o trabalho para o especialista (Service)
         @PostMapping("/triagem")

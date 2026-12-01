@@ -3,5 +3,10 @@ Content-Type: application/json
 
 {
   "cliente": "Guilherme",
-  "comentario": ""
+  "comentario": "Valido"
 }
+
+###
+GET http://localhost:8080/feedback/historico
+
+###
