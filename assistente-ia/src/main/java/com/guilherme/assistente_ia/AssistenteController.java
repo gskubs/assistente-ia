@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController // Etiqueta 1: Avisa ao Spring que esta classe atende pedidos da Web
 public class AssistenteController {
 
@@ -41,6 +43,11 @@ public class AssistenteController {
                 .call()
                 .content();
     }
+
+    @GetMapping("/feedback/historico")
+    public List<FeedbackRegistro> listarHistorico() {
+        return feedbackService.listarHistorico();
+    }
         // Novo guichê: apenas repassa o trabalho para o especialista (Service)
         @PostMapping("/triagem")
         public TriagemChamado fazerTriagem(@Valid @RequestBody SolicitacaoTriagem dados) {
@@ -52,6 +59,12 @@ public class AssistenteController {
     public AnaliseFeedback analisarFeedback(@Valid @RequestBody DadosFeedback dados) {
         return feedbackService.coletar(dados);
     }
+
+    @GetMapping("/triagem/historico")
+    public List<TriagemRegistro> ListarHistorico() {
+        return triagemService.listarHistorico();
+    }
+
 
 }
 
