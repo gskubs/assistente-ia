@@ -1,24 +1,7 @@
-// POST http://localhost:8080/feedback
-//Content-Type: application/json
-//
-//{
-//  "cliente": "Guilherme",
-//  "comentario": "Valido"
-//}
-//
-//###
-//GET http://localhost:8080/feedback/historico
-//
-//###
-//
-POST http://localhost:8080/triagem
+POST http://localhost:8080/feedback
 Content-Type: application/json
 
 {
- "solicitante": "Guilherme",
- "descricaoProblema": "Problemas no servidor h2"
-  }
-
-###
-GET http://localhost:8080/triagem/historico
-###
+  "cliente": "Guilherme",
+  "comentario": ""
+}
