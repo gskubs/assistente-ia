@@ -1,4 +1,6 @@
 package com.guilherme.assistente_ia;
 
-public record SolicitacaoTriagem(String solicitante, String descricaoProblema){
+import jakarta.validation.constraints.NotBlank;
+
+public record SolicitacaoTriagem (@NotBlank String solicitante, @NotBlank String descricaoProblema){
 }

@@ -1,4 +1,6 @@
 package com.guilherme.assistente_ia;
 
-public record DadosFeedback(String cliente, String comentario) {
+import jakarta.validation.constraints.NotBlank;
+
+public record DadosFeedback(@NotBlank String cliente, @NotBlank String comentario) {
 }

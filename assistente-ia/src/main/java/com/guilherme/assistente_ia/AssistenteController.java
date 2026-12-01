@@ -1,5 +1,6 @@
 package com.guilherme.assistente_ia;
 
+import jakarta.validation.Valid;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -42,13 +43,13 @@ public class AssistenteController {
     }
         // Novo guichê: apenas repassa o trabalho para o especialista (Service)
         @PostMapping("/triagem")
-        public TriagemChamado fazerTriagem(@RequestBody SolicitacaoTriagem dados) {
+        public TriagemChamado fazerTriagem(@Valid @RequestBody SolicitacaoTriagem dados) {
             return triagemService.analisar(dados);
         }
 
     // Novo guichê: apenas repassa o trabalho para o especialista (Service)
     @PostMapping("/feedback")
-    public AnaliseFeedback analisarFeedback(@RequestBody DadosFeedback dados) {
+    public AnaliseFeedback analisarFeedback(@Valid @RequestBody DadosFeedback dados) {
         return feedbackService.coletar(dados);
     }
 
