@@ -1,11 +1,10 @@
-POST http://localhost:8080/triagem
+POST http://localhost:8080/feedback
 Content-Type: application/json
 
 {
-  "solicitante": "Guilherme",
-  "descricaoProblema": "Problema no servidor H2"
+  "cliente": "Guilherme",
+  "comentario": "O sistema travou na hora de emitir a nota fiscal e perdi todo o preenchimento"
 }
-
 ###
-GET http://localhost:8080/triagem/historico
+GET http://localhost:8080/feedback/historico
 ###

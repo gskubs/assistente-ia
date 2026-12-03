@@ -27,6 +27,8 @@ public class TratadorDeErros {
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public ErroResposta tratarErroGeral(Exception ex) {
-        return new ErroResposta("Serviço temporariamente indisponível", List.of(ex.getMessage()));
+        ex.printStackTrace(); // Imprime o erro completo no console do IntelliJ
+        String causa = (ex.getCause() != null) ? ex.getCause().getMessage() : ex.getMessage();
+        return new ErroResposta("Serviço temporariamente indisponível", List.of(causa));
     }
 }

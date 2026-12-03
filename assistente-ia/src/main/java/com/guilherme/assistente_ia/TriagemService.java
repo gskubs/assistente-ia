@@ -17,12 +17,12 @@ public class TriagemService {
         this.repository = repository;
     }
     public TriagemChamado analisar(SolicitacaoTriagem dados) {
-        TriagemChamado resultado = new TriagemChamado(
-                "Suporte N1",
-                true,
-                "Contatar " + dados.solicitante() + " para verificar: " + dados.descricaoProblema()
+        TriagemChamado resultado = chatClient.prompt()
+                .system("Você é um especialista em triagem de chamados técnicos. Analise o problema e defina o departamento responsável, se o caso é urgente (true ou false) e a ação recomendada.")
+                .user("Solicitante: " + dados.solicitante() + " | Descrição do problema: " + dados.descricaoProblema())
+                .call()
+                .entity(TriagemChamado.class);
 
-        );
                 TriagemRegistro registro = new TriagemRegistro(
                        dados.solicitante(),
                        dados.descricaoProblema(),

@@ -15,11 +15,13 @@ public class FeedbackService {
         this.repository = feedbackRepository;
     }
 
-    public AnaliseFeedback coletar (DadosFeedback dados) {
-        AnaliseFeedback analise = new AnaliseFeedback(
-                "Positivo - feedback de " + dados.cliente() + ": " + dados.comentario(),
-                false
-        );
+    public AnaliseFeedback coletar(DadosFeedback dados) {
+        AnaliseFeedback analise = chatClient.prompt()
+                .system("Você é um especialista em experiência do cliente. Analise o comentário recebido, classifique o sentimento (Positivo, Neutro ou Negativo) com um breve resumo e defina se precisa de resposta da equipe (true para reclamações, problemas técnicos ou dúvidas; false para elogios simples).")
+                .user("Cliente: " + dados.cliente() + " | Comentário: " + dados.comentario())
+                .call()
+                .entity(AnaliseFeedback.class);
+
             FeedbackRegistro registro = new FeedbackRegistro(
                     dados.cliente(),
                     dados.comentario(),
