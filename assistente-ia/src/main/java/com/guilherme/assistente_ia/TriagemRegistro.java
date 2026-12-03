@@ -29,6 +29,8 @@ public class TriagemRegistro {
     }
 
     public Long getId() {return id; }
+
+    public String getSolicitante() {return solicitante; }
     public String getDescricaoProblema() {return descricaoProblema;  }
     public String getDepartamento() {return departamento; }
     public boolean isUrgente() {return urgente;  }
