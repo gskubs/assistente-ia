@@ -1,5 +1,8 @@
 package com.guilherme.assistente_ia;
 
+import com.guilherme.assistente_ia.dto.AnaliseFeedback;
+import com.guilherme.assistente_ia.dto.DadosFeedback;
+import com.guilherme.assistente_ia.model.FeedbackRegistro;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -7,6 +10,8 @@ import org.mockito.Answers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.chat.client.ChatClient;
+import com.guilherme.assistente_ia.repository.FeedbackRepository;
+import com.guilherme.assistente_ia.service.FeedbackService;
 
 import java.util.List;
 

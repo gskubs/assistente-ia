@@ -1,4 +1,4 @@
-package com.guilherme.assistente_ia;
+package com.guilherme.assistente_ia.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

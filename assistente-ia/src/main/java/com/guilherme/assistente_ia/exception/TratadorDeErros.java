@@ -1,5 +1,6 @@
-package com.guilherme.assistente_ia;
+package com.guilherme.assistente_ia.exception;
 
+import com.guilherme.assistente_ia.dto.ErroResposta;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;

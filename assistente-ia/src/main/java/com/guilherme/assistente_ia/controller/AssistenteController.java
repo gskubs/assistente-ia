@@ -1,12 +1,20 @@
-package com.guilherme.assistente_ia;
+package com.guilherme.assistente_ia.controller;
 
+import com.guilherme.assistente_ia.dto.AnaliseFeedback;
+import com.guilherme.assistente_ia.dto.DadosFeedback;
+import com.guilherme.assistente_ia.dto.SolicitacaoTriagem;
+import com.guilherme.assistente_ia.dto.TriagemChamado;
 import jakarta.validation.Valid;
+import com.guilherme.assistente_ia.model.FeedbackRegistro;
+import com.guilherme.assistente_ia.model.TriagemRegistro;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.guilherme.assistente_ia.service.FeedbackService;
+import com.guilherme.assistente_ia.service.TriagemService;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.guilherme.assistente_ia;
+package com.guilherme.assistente_ia.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

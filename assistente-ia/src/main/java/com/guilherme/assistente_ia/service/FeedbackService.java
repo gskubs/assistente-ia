@@ -1,6 +1,9 @@
-package com.guilherme.assistente_ia;
+package com.guilherme.assistente_ia.service;
 
-import com.google.genai.Chat;
+import com.guilherme.assistente_ia.dto.AnaliseFeedback;
+import com.guilherme.assistente_ia.dto.DadosFeedback;
+import com.guilherme.assistente_ia.model.FeedbackRegistro;
+import com.guilherme.assistente_ia.repository.FeedbackRepository;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 

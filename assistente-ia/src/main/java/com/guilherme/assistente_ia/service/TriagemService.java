@@ -1,6 +1,9 @@
-package com.guilherme.assistente_ia;
+package com.guilherme.assistente_ia.service;
 
-import com.google.genai.Chat;
+import com.guilherme.assistente_ia.dto.SolicitacaoTriagem;
+import com.guilherme.assistente_ia.dto.TriagemChamado;
+import com.guilherme.assistente_ia.model.TriagemRegistro;
+import com.guilherme.assistente_ia.repository.TriagemRepository;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 

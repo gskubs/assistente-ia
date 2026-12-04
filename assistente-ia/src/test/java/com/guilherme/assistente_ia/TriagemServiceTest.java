@@ -1,5 +1,8 @@
 package com.guilherme.assistente_ia;
 
+import com.guilherme.assistente_ia.dto.SolicitacaoTriagem;
+import com.guilherme.assistente_ia.dto.TriagemChamado;
+import com.guilherme.assistente_ia.model.TriagemRegistro;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -7,6 +10,8 @@ import org.mockito.Answers;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.ai.chat.client.ChatClient;
+import com.guilherme.assistente_ia.repository.TriagemRepository;
+import com.guilherme.assistente_ia.service.TriagemService;
 
 import java.util.List;
 

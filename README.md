@@ -1,93 +1,127 @@
-# Assistente IA — API REST com Java e Spring AI
+# Assistente IA — API de Triagem Técnica e Análise de Feedback
 
-API REST desenvolvida em Java 21 e Spring Boot integrada ao modelo **Google Gemini** por meio do ecossistema **Spring AI**. O projeto demonstra o consumo de modelos de linguagem generativa, engenharia de prompt via instruções de sistema (`system prompt`) e mapeamento de respostas estruturadas em JSON utilizando Java `Records`.
+API REST desenvolvida em **Java 21** e **Spring Boot** integrada ao **Google Gemini** via **Spring AI** para automatizar a triagem de chamados de suporte técnico e a análise de sentimento de feedbacks de clientes.
+
+O projeto utiliza **Structured Outputs** para converter respostas de linguagem natural diretamente em `Records` Java tipados, persistindo o histórico em banco de dados relacional com tratamento global de exceções e cobertura de testes automatizados nas camadas de serviço e web.
 
 ---
 
 ## Tecnologias Utilizadas
 
-- **Java 21**
-- **Spring Boot** (Spring Web)
-- **Spring AI** (Google GenAI Starter)
-- **Maven**
+* **Linguagem:** Java 21 (Records, Text Blocks)
+* **Framework:** Spring Boot 4.2.0 (Spring Web MVC, Spring Data JPA, Bean Validation)
+* **Inteligência Artificial:** Spring AI 2.1 (`spring-ai-starter-model-google-genai` / Gemini 3.8 Flash)
+* **Banco de Dados:** H2 Database (em memória)
+* **Testes Automatizados:** JUnit 5, Mockito (`@ExtendWith`, `@MockitoBean`) e Spring MockMvc (`@WebMvcTest`)
+* **Build:** Maven
 
 ---
 
 ## Arquitetura do Projeto
 
-O código foi estruturado separando responsabilidades entre a camada de exposição web, a regra de integração com a IA e o contrato de dados:
+O código-fonte está organizado por responsabilidade dentro de `src/main/java/com/guilherme/assistente_ia`:
 
-- **`AssistenteController`**: Camada REST responsável por expor os endpoints HTTP e receber os parâmetros das requisições.
-- **`TriagemService`**: Camada de serviço (`@Service`) que encapsula a lógica de chamada ao `ChatClient`, aplica as instruções de sistema e converte o retorno da IA.
-- **`TriagemChamado`**: Java `Record` utilizado para estruturar a saída da IA em um contrato tipado e serializado automaticamente em JSON.
+```text
+com.guilherme.assistente_ia
+├── controller   # Endpoints REST e validação de entrada (@Valid)
+├── service      # Integração com ChatClient (Gemini) e regras de negócio
+├── repository   # Interfaces Spring Data JPA
+├── model        # Entidades JPA (@Entity) persistidas no banco
+├── dto          # Records de entrada, saída estruturada da IA e resposta de erro
+└── exception    # Tratamento global de exceções (@RestControllerAdvice)
+```
 
 ---
 
-## Endpoints Disponíveis
+## Endpoints da API
 
-### 1. Pergunta Geral
-Envia uma pergunta aberta para o modelo e retorna a resposta em texto simples.
+### 1. Triagem de Chamados Técnicos
 
-- **Requisição:** `GET /perguntar?mensagem={texto}`
-- **Exemplo:**
-  ```http
-  GET http://localhost:8080/perguntar?mensagem=Explique em duas frases o que faz uma API REST
-  ```
+* **`POST /triagem`** — Classifica o problema, define o departamento responsável, avalia urgência e sugere uma ação técnica.
 
-### 2. Tradução para Português
-Utiliza uma instrução de sistema fixa para atuar como tradutor e devolver apenas o texto traduzido.
+**Requisição:**
+```json
+{
+  "solicitante": "Guilherme",
+  "descricaoProblema": "O sistema de faturamento travou e ninguém consegue emitir nota fiscal"
+}
+```
 
-- **Requisição:** `GET /traduzir?mensagem={texto}`
-- **Exemplo:**
-  ```http
-  GET http://localhost:8080/traduzir?mensagem=When this began I had nothing to say
-  ```
+**Resposta (`200 OK`):**
+```json
+{
+  "departamento": "Sistemas / ERP",
+  "urgente": true,
+  "acaoRecomendada": "Verificar logs do serviço de emissão fiscal e reiniciar o módulo de faturamento"
+}
+```
 
-### 3. Triagem Estruturada de Chamados (JSON)
-Analisa a descrição de um problema técnico e devolve um objeto estruturado contendo o departamento responsável, o nível de urgência e a ação recomendada.
+* **`GET /triagem/historico`** — Retorna a lista de todas as triagens realizadas e salvas no banco.
 
-- **Requisição:** `GET /triagem?problema={descricao}`
-- **Exemplo:**
-  ```http
-  GET http://localhost:8080/triagem?problema=O servidor de arquivos não responde desde as 8h
-  ```
-- **Resposta esperada (`200 OK`):**
-  ```json
-  {
-    "departamento": "Infraestrutura",
-    "urgente": true,
-    "acaoRecomendada": "Verificar conectividade de rede e status do servidor"
-  }
-  ```
+---
+
+### 2. Análise de Feedback de Clientes
+
+* **`POST /feedback`** — Avalia o sentimento do comentário e indica se o caso exige retorno da equipe.
+
+**Requisição:**
+```json
+{
+  "cliente": "Guilherme",
+  "comentario": "O sistema travou na hora de emitir a nota fiscal e perdi todo o preenchimento"
+}
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "sentimento": "Negativo - O cliente relatou travamento durante a emissão fiscal com perda de dados",
+  "precisaResposta": true
+}
+```
+
+* **`GET /feedback/historico`** — Retorna o histórico completo de feedbacks analisados.
+
+---
+
+## Padronização de Erros
+
+* **`400 Bad Request`:** Retornado automaticamente quando campos obrigatórios (`@NotBlank`) são enviados vazios ou nulos.
+* **`503 Service Unavailable`:** Retornado pelo `TratadorDeErros` caso ocorra falha de comunicação ou limite de cota na API externa do Gemini.
 
 ---
 
 ## Como Executar Localmente
 
 ### Pré-requisitos
-- JDK 21 instalado
-- Chave de API gratuita gerada no [Google AI Studio](https://aistudio.google.com)
+* JDK 21 instalado
+* Uma chave de API válida gerada no [Google AI Studio](https://aistudio.google.com/)
 
 ### Passo a passo
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/gskubs/assistente-ia.git](https://github.com/gskubs/assistente-ia.git)
+   git clone https://github.com/gskubs/assistente-ia.git
    cd assistente-ia
    ```
 
-2. **Configure a chave da API como variável de ambiente:**
-   - **Windows (PowerShell):**
-     ```powershell
-     $env:GEMINI_API_KEY="SUA_CHAVE_AQUI"
-     ```
-   - **Linux / macOS:**
-     ```bash
-     export GEMINI_API_KEY="SUA_CHAVE_AQUI"
-     ```
+2. **Configure a variável de ambiente com a sua chave do Gemini:**
+    * **Linux/macOS:**
+      ```bash
+      export GEMINI_API_KEY=sua_chave_aqui
+      ```
+    * **Windows (PowerShell):**
+      ```powershell
+      $env:GEMINI_API_KEY="sua_chave_aqui"
+      ```
 
 3. **Execute a aplicação:**
    ```bash
    ./mvnw spring-boot:run
    ```
-   A API ficará disponível em `http://localhost:8080`.
+   A API ficará disponível em `http://localhost:8080`. Você pode testar as rotas diretamente usando o arquivo `testes.http` incluído na raiz do projeto.
+
+4. **Execute a suíte de testes automatizados:**
+   ```bash
+   ./mvnw test
+   ```
